@@ -63,6 +63,7 @@ These extension methods will convert different types of temperatures to other ty
 
 ### Data types
 
+* short
 * int
 * long
 * float
@@ -119,6 +120,15 @@ For version 2 I added an additional usage like this:
 ```
 
 Before you decide which one is best for you, don't forget to check the benchmark results [here](https://github.com/Daeer-Projects/Converter.Temperature/wiki/Benchmark-Results).
+
+For a `short` input, both forms return a `short`. Conversion uses the same rounding as `int` and throws
+`ArgumentOutOfRangeException` if the rounded result is outside the range from -32768 to 32767.
+
+```csharp
+    short celsius = 100;
+    short fahrenheit = celsius.FromCelsius().ToFahrenheit(); // 212
+    short kelvin = celsius.From<Celsius>().To<Kelvin>();    // 373
+```
 
 ### What to do for edge cases
 
