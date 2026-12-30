@@ -12,6 +12,8 @@
 
       A collection of dotnet extension methods for the following types:
 
+      * short
+
       * int
 
       * long

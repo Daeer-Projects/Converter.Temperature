@@ -24,6 +24,7 @@ These extension methods will convert different types of temperatures to other ty
 
 ### Data types
 
+* short
 * int
 * long
 * float
@@ -56,6 +57,15 @@ The next stage for version 2 is to add an additional usage like this:
 ```csharp
     int tempToConvert = 34;
     int convertedTemp = tempToConvert.From<Celsius>().To<Fahrenheit>();
+```
+
+For a `short` input, both forms return a `short`. Conversion uses the same rounding as `int` and throws
+`ArgumentOutOfRangeException` if the rounded result is outside the range from -32768 to 32767.
+
+```csharp
+    short celsius = 100;
+    short fahrenheit = celsius.FromCelsius().ToFahrenheit(); // 212
+    short kelvin = celsius.From<Celsius>().To<Kelvin>();    // 373
 ```
 
 ### What to do for edge cases
