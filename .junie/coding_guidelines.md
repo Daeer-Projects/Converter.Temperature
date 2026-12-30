@@ -5,8 +5,8 @@ This document outlines the coding standards and best practices used in the Tempe
 ---
 
 #### 1. Language and Framework
-- **Target Framework:** .NET 8.0 or higher.
-- **C# Version:** Latest supported version (C# 12.0+).
+- **Target Framework:** .NET 10.0 or higher.
+- **C# Version:** Latest supported version (C# 14.0+).
 
 ---
 

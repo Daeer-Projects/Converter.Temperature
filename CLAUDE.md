@@ -8,7 +8,9 @@ Converter.Temperature is a .NET library providing extension methods to convert b
 
 ## Build, Test, and Run
 
-Targets .NET 8.0, 9.0, and 10.0. No `.sln` file exists (uses `.slnx`).
+Targets .NET 10.0 and 11.0. No `.sln` file exists (uses `.slnx`).
+
+Package versions live in `Directory.Packages.props` (central package management). Do not put a `Version` on a `PackageReference`.
 
 ```bash
 # Build
@@ -85,7 +87,7 @@ When a converted value exceeds the target type's range (e.g., converting a large
 
 ## CI/CD
 
-Azure Pipelines (`azure-pipelines.yml`) on push to `main`: restore → build → test → pack → publish. Targets .NET 8, 9, and 10.
+Azure Pipelines (`azure-pipelines.yml`) on push to `main`: restore → build → test → pack → publish. Targets .NET 10 and 11.
 
 ## Coding Standards
 
