@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Converter.Temperature is a .NET library providing extension methods to convert between temperature scales (Celsius, Fahrenheit, Kelvin, Gas, Rankine, Rømer, Delisle, Newton, Réaumur) across numeric types (int, long, float, double, string). Uses a fluent API: `34.FromCelsius().ToFahrenheit()`.
+Converter.Temperature is a .NET library providing extension methods to convert between temperature scales (Celsius, Fahrenheit, Kelvin, Gas, Rankine, Rømer, Delisle, Newton, Réaumur) across numeric types (short, int, long, float, double, string). Uses a fluent API: `34.FromCelsius().ToFahrenheit()`.
 
 ## Build, Test, and Run
 
@@ -39,7 +39,7 @@ dotnet pack
   - `TemperatureTypes/` — Marker types for generic API (`Celsius`, `Fahrenheit`, etc. extending `TemperatureBase`)
   - `Types/{Scale}/` — Concrete wrapper types per numeric type (e.g., `CelsiusInt`, `CelsiusDouble`), each extending the appropriate `BaseType` and holding a `Temperature` property
   - `Converters/{Scale}/` — Internal static conversion logic classes with range checks (e.g., `DelisleIntConversions`, `CelsiusDoubleConversions`)
-  - `Extensions/From/` — `From{Type}Extensions.cs` — provides `value.FromCelsius()`, `value.FromFahrenheit()`, and generic `value.From<T>()` on `int`, `long`, `float`, `double`, `string`
+  - `Extensions/From/` — `From{Type}Extensions.cs` — provides `value.FromCelsius()`, `value.FromFahrenheit()`, and generic `value.From<T>()` on `short`, `int`, `long`, `float`, `double`, `string`
   - `Extensions/To/` — `To{Type}Extensions.cs` — provides `.ToCelsius()`, `.ToFahrenheit()`, and generic `.To<T>()` methods on the typed wrapper classes
   - `Constants.cs` — Shared error messages
 - `tests/Converter.Temperature.Tests/` — Unit tests (xUnit + FluentAssertions)
@@ -63,7 +63,7 @@ value.From<Celsius>().To<Fahrenheit>()
 ### Adding a New Temperature Scale
 
 1. Add marker type in `TemperatureTypes/` extending `TemperatureBase`
-2. Add wrapper types in `Types/{Scale}/` for each numeric type (Int, Long, Float, Double, String)
+2. Add wrapper types in `Types/{Scale}/` for each numeric type (Short, Int, Long, Float, Double, String)
 3. Add conversion logic in `Converters/{Scale}/` — internal static class with range checks using `decimal` for precision
 4. Add `From{Scale}` extension in `Extensions/From/From{Type}Extensions.cs`
 5. Add `To{Scale}` extension in `Extensions/To/To{Type}Extensions.cs`
@@ -72,12 +72,12 @@ value.From<Celsius>().To<Fahrenheit>()
 
 ### Adding a New Data Type (e.g., short)
 
-1. Add `ShortBase` in `BaseTypes/`
-2. Add wrapper types `Types/{Scale}/CelsiusShort.cs`, etc.
-3. Add conversion logic in `Converters/{Scale}/`
-4. Add `From{Type}Extensions.cs` and `To{Type}Extensions.cs`
-5. Register in generic switch expressions
-6. Add tests
+1. Add `ShortBase` in `BaseTypes/` to hold the corresponding `IntBase` in its `Source` property.
+2. Wrap the matching `int` type for each scale. For example, `Types/Celsius/CelsiusShort.cs` passes a `CelsiusInt` to `ShortBase`.
+3. Implement the named and generic `From` methods in `Extensions/From/FromShortExtensions.cs`.
+4. Reuse the existing `int` conversions and rounding via `input.Source.To<TInput>()` in `Extensions/To/ToShortExtensions.cs`. Check the result against `short.MinValue` and `short.MaxValue` before casting. This requires no separate `short` classes in `Converters/{Scale}/`.
+5. Have each named `To{Scale}()` method delegate to the generic `To<TInput>()` method.
+6. Test both APIs across all scales, including boundary values and overflow.
 
 ### Edge Case Handling
 
