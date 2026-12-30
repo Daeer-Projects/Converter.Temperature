@@ -9,6 +9,7 @@ public class FromDelisle
 {
     [Theory]
     [InlineData(0L, 33L)]
+    [InlineData(25L, 28L)]
     [InlineData(150L, 0L)]
     public void Test_long_extension_from_delisle_to_newton_returns_correct_long_value(long input, long expected)
     {
