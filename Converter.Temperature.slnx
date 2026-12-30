@@ -3,6 +3,7 @@
     <File Path="Directory.Packages.props"/>
     <File Path="README.md"/>
     <File Path="src/Converter.Temperature/PackageReadMe.md"/>
+    <File Path="version.json"/>
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/Converter.Temperature/Converter.Temperature.csproj"/>
