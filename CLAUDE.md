@@ -10,6 +10,8 @@ Converter.Temperature is a .NET library providing extension methods to convert b
 
 Targets .NET 10.0 and 11.0. No `.sln` file exists (uses `.slnx`).
 
+Package versions live in `Directory.Packages.props` (central package management). Do not put a `Version` on a `PackageReference`.
+
 ```bash
 # Build
 dotnet build
