@@ -9,6 +9,7 @@ public class FromDelisle
 {
     [Theory]
     [InlineData(0, 33)]
+    [InlineData(25, 28)]
     [InlineData(150, 0)]
     public void Test_int_extension_from_delisle_to_newton_returns_correct_int_value(int input, int expected)
     {

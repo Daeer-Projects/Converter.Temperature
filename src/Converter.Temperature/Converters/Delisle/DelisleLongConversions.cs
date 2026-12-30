@@ -112,7 +112,7 @@ internal static class DelisleLongConversions
     internal static long DelisleToRømer(
         long input)
     {
-        decimal result = (100m - input * 2m / 3m) * 21m / 40m + 7.5m;
+        decimal result = 60m - input * 7m / 20m;
         if (result is < long.MinValue - 0.5m or > long.MaxValue + 0.5m)
         {
             throw new ArgumentOutOfRangeException(nameof(input), Constants.ValueOutOfRangeForType);
@@ -146,7 +146,7 @@ internal static class DelisleLongConversions
     internal static long DelisleToNewton(
         long input)
     {
-        decimal result = (100m - input * 2m / 3m) * 33m / 100m;
+        decimal result = 33m - input * 11m / 50m;
         if (result is < long.MinValue - 0.5m or > long.MaxValue + 0.5m)
         {
             throw new ArgumentOutOfRangeException(nameof(input), Constants.ValueOutOfRangeForType);
