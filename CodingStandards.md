@@ -48,7 +48,7 @@
 - **NuGet Packaging**: `dotnet pack` command
 
 ### Build Configuration
-- Targets .NET 8, 9, and 10
+- Targets .NET 10 and 11
 - No `.sln` file (uses `.slnx`)
 - Azure Pipelines configuration in `azure-pipelines.yml`
 
